@@ -1,0 +1,70 @@
+{
+  "_comment": "炒股 Agent 总配置。改这里即可换模型、调风控、加自选。",
+  "llm": {
+    "api_key": "",
+    "base_url": "https://real-api.yunfm.cn/v1",
+    "model": "claude opus 5.5",
+    "temperature": 0.1,
+    "max_tokens": 20000,
+    "timeout": 180,
+    "fallback_models": [
+      "gpt-6.2-astra"
+    ]
+  },
+  "watchlist": [],
+  "risk": {
+    "max_position_pct_per_stock": 0.25,
+    "max_single_order_amount": 50000,
+    "max_orders_per_symbol_per_day": 3,
+    "min_confidence_to_act": 0.55,
+    "block_actions_when_closed": true,
+    "trading_windows": [
+      [
+        "09:30",
+        "11:30"
+      ],
+      [
+        "13:00",
+        "14:57"
+      ]
+    ],
+    "blacklist": [],
+    "never_buy_codes": [],
+    "_note_confidence": "仅作旧口径兜底；主判定已改为证据分 A/B 通过、C 不通过",
+    "_note_budget": "单笔买入预算 = min(总资产×max_position_pct_per_stock, 可用资金, 本值)"
+  },
+  "exec": {
+    "broker_script": "C:/Users/Administrator/Desktop/lotus-产物/同花顺取数/ths_sell.py",
+    "readonly_script": "C:/Users/Administrator/Desktop/lotus-产物/同花顺取数/ths_quote.py",
+    "live_default": false,
+    "confirm_timeout_sec": 30
+  },
+  "paths": {
+    "audit_dir": "data/audit",
+    "report_dir": "data/reports"
+  },
+  "scan": {
+    "workers": 4
+  },
+  "confirm": {
+    "real_click": true
+  },
+  "screen": {
+    "max_picks": 6,
+    "max_candidates": 15,
+    "min_pct_strong": 3.0,
+    "strong_center": 5.5,
+    "start_min_pct": 1.5,
+    "start_max_pct": 3.0
+  },
+  "auto": {
+    "sync_positions": false
+  },
+  "_说明": {
+    "api_key": "填你的 key（也可用环境变量 LLM_API_KEY）。Key 留空时尝试读取本机已有配置。",
+    "base_url": "推荐 https://real-api.yunfm.cn/v1 —— 一个 key 切所有模型，改 model 字段即可换 claude/gpt/gemini/deepseek",
+    "max_tokens": "输出上限。opus 这类长输出模型建议 20000，低于 8000 会截断成空导致失败。",
+    "auto.sync_positions": "启动时是否自动同步持仓。截图识别偶尔读空，建议 false，手动点「同步持仓」。",
+    "model": "推荐 claude opus 5.5 做买卖点推理（五维度判断，弱模型容易漏）；省钱可换 deepseek-v4.1-flash"
+  }
+}

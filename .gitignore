@@ -1,0 +1,31 @@
+# 数据与缓存（含个人持仓，绝不能提交）
+data/
+!data/.gitkeep
+positions.json
+positions.backup.json
+trades.json
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# 本地配置覆盖（可能含 key）
+llm.json
+config.local.json
+
+# 截图（含券商界面，可能暴露账户）
+docs/screenshot.png
+*.bmp
+shots/
