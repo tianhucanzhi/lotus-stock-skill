@@ -9,7 +9,7 @@
 本地运行的半自动交易助手：AI 帮你筛票、盯持仓、把买单填好，**最后一步确认键留给你自己**。
 
 <p align="center">
-  <img src="assets/screenshot.jpg" alt="AI 炒股工作台产品截图" width="920" />
+  <img src="assets/screenshot.jpg" alt="AI 炒股工作台产品截图" />
 </p>
 
 ---
@@ -83,7 +83,7 @@
 
 ### 1. 配置 API Key（推荐）
 
-推荐 `base_url` 使用 `https://real-api.yunfm.cn/v1`：
+推荐使用 **[real-api](https://real-api.yunfm.cn/)**（`base_url`：`https://real-api.yunfm.cn/v1`），[点此打开 →](https://real-api.yunfm.cn/)：
 
 | 好处                          | 说明                                                          |
 | ----------------------------- | ------------------------------------------------------------- |
